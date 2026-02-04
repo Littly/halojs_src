@@ -1,1 +1,41 @@
-define("jsonp",function(require,exports,module){var _jsonp=function(arg){var script,hasLoaded,typeErr,isTimeout,charset,parameter,i,callback,url,abort,o;if("[object Object]"!=Object.prototype.toString.call(arg))throw"jsonp: arguments parseerror!";if(script=document.createElement("script"),hasLoaded=!1,typeErr=!0,isTimeout=!1,charset=arg.charset,script.type="text/javascript",charset&&(script.charset=charset),script.onload=function(){if(!isTimeout){hasLoaded=!0;try{document.head.removeChild(script)}catch(a){}setTimeout(function(){typeErr&&abort("parseerror")},100)}},parameter="_="+(new Date).getTime(),"object"==typeof arg.data)for(i in arg.data)parameter+="&"+i+"="+arg.data[i];return arg.jsonp="string"==typeof arg.jsonp?arg.jsonp:"callback",arg.jsonpCallback="string"==typeof arg.jsonpCallback?arg.jsonpCallback:"HALO_"+ ++jr+(new Date).getTime(),parameter+="&"+arg.jsonp+"="+arg.jsonpCallback,"function"!=typeof arg.callback&&(arg.callback=function(){}),callback=function(a){isTimeout||(typeErr=!1,arg.callback(a))},eval(arg.jsonpCallback+"=callback;"),url=arg.url,url+=(url.indexOf("?")<0?"?":"&")+parameter,script.src=url,abort=function(err){err=err||"abort",eval(arg.jsonpCallback+'("'+err+'");');try{document.head.removeChild(script)}catch(e){}},timeout=parseInt(arg.timeout),isNaN(timeout)||setTimeout(function(){hasLoaded||abort("timeout"),isTimeout=!0},timeout),document.head.appendChild(script),o={},o.abort=abort,o},jr=0;module.exports=_jsonp,window.$&&($.jsonp=_jsonp)});
+var _jsonp = function(arg) {
+  if (Object.prototype.toString.call(arg) != "[object Object]")
+    throw "jsonp: arguments parseerror!";
+  var script = document.createElement("script"), hasLoaded = !1, isTimeout = !1, charset = arg.charset;
+  script.type = "text/javascript", charset && (script.charset = charset), script.onload = function() {
+    if (!isTimeout) {
+      hasLoaded = !0;
+      try {
+        document.head.removeChild(script);
+      } catch {
+      }
+      setTimeout(function() {
+        abort("parseerror");
+      }, 100);
+    }
+  };
+  var parameter = "_=" + (/* @__PURE__ */ new Date()).getTime();
+  if (typeof arg.data == "object")
+    for (var i in arg.data)
+      parameter += "&" + i + "=" + arg.data[i];
+  arg.jsonp = typeof arg.jsonp == "string" ? arg.jsonp : "callback", arg.jsonpCallback = typeof arg.jsonpCallback == "string" ? arg.jsonpCallback : "HALO_" + ++jr + (/* @__PURE__ */ new Date()).getTime(), parameter += "&" + arg.jsonp + "=" + arg.jsonpCallback, typeof arg.callback != "function" && (arg.callback = function() {
+  }), eval(arg.jsonpCallback + "=callback;");
+  var url = arg.url;
+  url += (url.indexOf("?") < 0 ? "?" : "&") + parameter, script.src = url;
+  var abort = function(err) {
+    err = err || "abort", eval(arg.jsonpCallback + '("' + err + '");');
+    try {
+      document.head.removeChild(script);
+    } catch (a) {
+    }
+  };
+  timeout = parseInt(arg.timeout), isNaN(timeout) || setTimeout(function() {
+    hasLoaded || abort("timeout"), isTimeout = !0;
+  }, timeout), document.head.appendChild(script);
+  var o = {};
+  return o.abort = abort, o;
+}, jr = 0;
+window.$ && ($.jsonp = _jsonp);
+export {
+  _jsonp as default
+};

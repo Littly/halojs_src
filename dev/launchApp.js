@@ -14,7 +14,8 @@
         }
     );
 */
-define("launcthApp",function(require,exports,module){
+
+
     var _open=function(){
         var isSQ=-1,
         isAndroid=navigator.userAgent.indexOf('Android')>-1,
@@ -129,5 +130,4 @@ define("launcthApp",function(require,exports,module){
         return openapp;
     }();
     window.$&&($.launchApp=_open);
-    return _open;
-});
+export default _open;

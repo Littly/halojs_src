@@ -7,7 +7,8 @@
 	var css=require("css");
 	css(dom,"index");
 */
-define("css",function(require,exports,module){
+
+
 	'use zeptojs';
 	var _get=function (elem,name,value)
 	{
@@ -45,5 +46,4 @@ define("css",function(require,exports,module){
 	    }
 	}
 	//不需要Zepto扩展
-	return _get;
-});
+export default _get;

@@ -16,7 +16,8 @@
         }
     );
 */
-define("loader",function(require,exports,module){
+
+
     var _loader=function(arg){
         if(typeof(arg)=="undefined")return ;
         var source=arg.source||[],onchange=arg.onchange||function(){},complete=arg.complete||function(){},total=source.length,loaded=0,percent=0;
@@ -36,9 +37,4 @@ define("loader",function(require,exports,module){
         }
     };
     window.$&&($.loader=_loader);
-    return _loader;
-});
-
-
-
-
+export default _loader;

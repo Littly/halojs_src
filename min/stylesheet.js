@@ -1,1 +1,30 @@
-define("stylesheet",function(require,b,c){var h,i,j,d=document.createElement("style"),e=document.getElementsByTagName("head")[0],f=[],g=0;e.appendChild(d),h=function(a){return f.push(a),d.innerHTML=f.join("\r\n"),g=f.length,g-1},i=function(a){if("number"==typeof a)g>=a&&(f[a]="");else if("string"==typeof a)for(var b=0;g>b;++b)if(f[b]==a){f[b]="";break}d.innerHTML=f.join("\r\n")},j=function(a){var b=Object.prototype.toString.call(a);if("[object String]"==b&&(a={css:a,type:arguments[1]},b="[object Object]"),"[object Object]"==b&&a.css)return"delete"==a.type?"delete":"add","delete"==a.type?i(a.css):h(a.css),void 0;throw"stylesheet: arguments parseerror!"},window.$&&($.stylesheet=j),c.exports={add:h,remove:i}});
+var r = document.createElement("style"), d = document.getElementsByTagName("head")[0], n = [], o = 0;
+d.appendChild(r);
+var s = function(e) {
+  return n.push(e), r.innerHTML = n.join(`\r
+`), o = n.length, o - 1;
+}, c = function(e) {
+  if (typeof e == "number")
+    o >= e && (n[e] = "");
+  else if (typeof e == "string") {
+    for (var t = 0; t < o; ++t)
+      if (n[t] == e) {
+        n[t] = "";
+        break;
+      }
+  }
+  r.innerHTML = n.join(`\r
+`);
+}, l = function(e) {
+  var t = Object.prototype.toString.call(e);
+  if (t == "[object String]" && (e = { css: e, type: arguments[1] }, t = "[object Object]"), t == "[object Object]" && e.css) {
+    e.type == "delete", e.type == "delete" ? c(e.css) : s(e.css);
+    return;
+  }
+  throw "stylesheet: arguments parseerror!";
+};
+window.$ && ($.stylesheet = l);
+const i = { add: s, remove: c };
+export {
+  i as default
+};

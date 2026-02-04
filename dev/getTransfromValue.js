@@ -5,11 +5,13 @@
 	@ 获取css3样式中的tranform样式，并按指定的key键(translate,scale或rotate)返回对应的值
 	@ 用法如下：
 */
-define("getTransfromValue",function(require,exports,module){
+import prefix from "./prefix.js";
+import css from "./css.js";
+
 	var _get=function(){
-		var transform=arguments[0],key=arguments[1],index=arguments[2],prefix=require(prefix),css=require("css");
+var transform=arguments[0],key=arguments[1],index=arguments[2];
 		if(typeof(transform)!="string" && typeof(transform)=="object"){
-			transform=css(transform,"transform")||css(transform,prefix+"transform")||;
+			transform=css(transform,"transform")||css(transform,prefix+"transform")||'';
 		}
 	    //transform即transform的所有属性,key键名，index_arr按数组索引取value
 	    key=key.replace(/\-/g,'\\-');
@@ -32,5 +34,4 @@ define("getTransfromValue",function(require,exports,module){
 	    else if(index)ret=ret[index];
 	    return ret;
 	};
-	return _get;
-});
+export default _get;

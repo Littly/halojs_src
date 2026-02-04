@@ -1,1 +1,30 @@
-define("css",function(){"use zeptojs";var d=function(a,b,c){var d,e;if(a){if(b.constructor!=String)return;if(d=b.replace(/\-([a-z]{1})/g,function(a,b){return b.toUpperCase()}),"undefined"==typeof c)return"scrollLeft"==d||"scrollTop"==d?a[d]:document.all?"opacity"==d?(e=a.currentStyle["filter"].replace(/[a-zA-Z\s\(\)\:]/g,""),e=parseFloat(e),e=isNaN(e)?1:.01*e,e):a.currentStyle[d]:document.defaultView.getComputedStyle(a,null)[b];if("scrollLeft"==d||"scrollTop"==d)return a[d]=c,void 0;a.style[d]=c,"opacity"==d&&document.all&&(a.style.filter="alpha(opacity:"+100*c+")")}};return d});
+var c = function(r, n, l) {
+  if (r) {
+    if (n.constructor != String)
+      return;
+    var t = n.replace(/\-([a-z]{1})/g, function(u, f) {
+      return f.toUpperCase();
+    });
+    if (typeof l < "u") {
+      if (t == "scrollLeft" || t == "scrollTop") {
+        r[t] = l;
+        return;
+      }
+      r.style[t] = l, t == "opacity" && document.all && (r.style.filter = "alpha(opacity:" + l * 100 + ")");
+    } else {
+      if (t == "scrollLeft" || t == "scrollTop")
+        return r[t];
+      if (document.all) {
+        if (t == "opacity") {
+          var e = r.currentStyle.filter.replace(/[a-zA-Z\s\(\)\:]/g, "");
+          return e = parseFloat(e), e = isNaN(e) ? 1 : e * 0.01, e;
+        }
+        return r.currentStyle[t];
+      } else
+        return document.defaultView.getComputedStyle(r, null)[n];
+    }
+  }
+};
+export {
+  c as default
+};

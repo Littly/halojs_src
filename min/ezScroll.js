@@ -1,1 +1,6 @@
-define("ezScroll",function(a,b,c){"use zeptojs";c.exports=function(){console.log("todo")}});
+function o() {
+  console.log("todo");
+}
+export {
+  o as default
+};

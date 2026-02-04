@@ -5,7 +5,8 @@
 	@ 获得当前浏览的特有前缀
 	@ 直接require('prefix');即可获取
 */
-define("prefix",function(require,exports,module){
+
+
 	var _prefix=function(){
 		//浏览器特有css样式的
 		var css3_div=document.createElement("div");
@@ -23,5 +24,4 @@ define("prefix",function(require,exports,module){
 		}
 	}();
 	window.$&&($.prefix=_prefix);
-	return _prefix;
-});
+export default _prefix;

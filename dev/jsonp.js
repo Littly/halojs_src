@@ -4,7 +4,8 @@
     @ data: 2015-12-07
     @ 作用: jsonp方法
 */
-define("jsonp",function(require,exports,module){
+
+
 	var _jsonp=function(arg){
         if("[object Object]"!=Object.prototype.toString.call(arg)){
             throw("jsonp: arguments parseerror!");
@@ -53,6 +54,5 @@ define("jsonp",function(require,exports,module){
         o.abort=abort;
         return o;
     },jr=0;
-    module.exports=_jsonp;
+    export default _jsonp;
     window.$&&($.jsonp=_jsonp);
-});

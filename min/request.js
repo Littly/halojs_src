@@ -1,1 +1,17 @@
-define("request",function(require,b,c){var d=function(){var c,d,e,a=location.search,b={};if(a){c=a.replace(/^\?/,""),d=c.split("&");for(i in d)e=d[i].split("="),b[e[0]]=e[1]||""}return function(a){return"string"==typeof a?b[a]:b}}();c.exports=d,window.$&&($.request=d)});
+var o = (function() {
+  var t = location.search, r = {};
+  if (t) {
+    var s = t.replace(/^\?/, ""), e = s.split("&");
+    for (i in e) {
+      var a = e[i].split("=");
+      r[a[0]] = a[1] || "";
+    }
+  }
+  return function(n) {
+    return typeof n == "string" ? r[n] : r;
+  };
+})();
+window.$ && ($.request = o);
+export {
+  o as default
+};

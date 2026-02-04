@@ -6,7 +6,8 @@
     @ 正式用法： $.compare({obj1:obj1,obj2:obj2});
     @ 惰人用法： $.compare(obj,obj2);
 */
-define("compare",function(require,exports,module){
+
+
 	//compare,compareArr,compareObj三个比较函数各自负责简单对比，组合起来就是可以比较任意复杂对象
 	var compare=function(obj1,obj2){
 		var type1=getType(obj1),type2=getType(obj2);
@@ -64,7 +65,5 @@ define("compare",function(require,exports,module){
 			throw("compare: parse error!");
 		}
 	};
-	module.exports=_compare;
+	export default _compare;
 	window.$&&($.compare=_compare);
-});
-

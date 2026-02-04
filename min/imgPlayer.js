@@ -1,1 +1,124 @@
-define("imgPlayer",function(require,b,c){var k,d=require("prefix"),e=require("klass"),f=e.addClass,g=e.removeClass,h=require("stylesheet"),i=require("css"),j=require("isDom");h.add(".halo_page_drag_keep{"+d+"transition:"+d+"transform .2s linear;}"),h.add(".halo_page_drag_h_keep{"+d+"transition:"+d+"transform .2s linear;}"),h.add(".halo_page_drag_restore{"+d+"transition:"+d+"transform .1s linear;}"),k=function(a){var b,c,e,h,k,l,m,n,o,q,r,s,t,u,w,x,y,z,A,B,M,C,D,E,F,G,H,I,J,K,L,N,V,O,P,Q,R,S,T,U,W,X,Y;if("undefined"==typeof a)throw"imgPlayer: takes no arguments, expected 1";if("object"!=typeof a)throw"imgPlayer: takes bad arguments, expected object";if(b=a.selector,c=a.motion,e=a.showNumList,b){if("string"==typeof b&&(h=b,b=document.querySelector(b),!j(b)))throw"imgPlayer: '"+h+"' is invalid!"}else if(j(this))b=this;else{if(!j(this[0]))throw"imgPlayer: 'this' isn't a HTMLDivElement!";b=this[0]}for("undefined"==typeof e&&(e=!0),c=c||"X",c=c.toUpperCase(),k=i(b,"positon"),"static"!=k&&k||(b.style.position="relative"),l=document.createElement("div"),l.style.cssText="position:absolute; width:100%; height:100%; left:0; top:0;",m=b.childNodes,n=0,o=[];m.length;)1==m[0].nodeType&&(m[0].style.cssText="position:absolute; width:100%; height:100%; overflow:hidden; left:0; top:0; "+(0==n?"display:block;":" display:none;"),++n,o.push(m[0])),l.appendChild(m[0]);if(b.appendChild(l),!(1>=n)){if(q={move:function(){}},e){for(r=document.createElement("div"),s="border:1px solid rgba(0,0,0,.3); background-color:rgba(255,255,255,.3);",t="position:relative; display:inline-block; width:8px; height:8px; overflow:hidden; border-radius:5px;",u="border:1px solid rgba(0,0,0,0); background-color:#e62548;",w=[],r.style.cssText="position:absolute; width:auto; height:10px; text-align:center; left:0; bottom:10px; left:50%; "+d+"transform:translate(-50%,0);",x=0;n>x;++x)y=document.createElement("i"),y.style.cssText=t+(0==x?u:s+" margin-left:8px;"),r.appendChild(y),w.push(y);b.appendChild(r),q.move=function(a,b){w[a]&&(w[a].style.cssText+=s),w[b]&&(w[b].style.cssText+=u)}}return z="X"==c?"halo_page_drag_h_keep":"halo_page_drag_keep",A="halo_page_drag_restore",B=function(a){return a>=0?a%n:n+a%n},C=!1,D=0,E=0,F=0,G=B(-1),H=B(1),I=0,J="none",K="none",L="none",N=!1,O=function(a){if(V&&clearTimeout(V),!Y.stop&&(N=!0,!C)){var b=a.changedTouches||a.targetTouches;D=b[0].pageX,E=b[0].pageY}},P=function(a){var b,e,f,g,h;if(!Y.stop&&(N=!0,!C)){if(b=a.changedTouches||a.targetTouches,e=b[0].pageX,f=b[0].pageY,"none"==J){if(g=e-D,h=f-E,Math.abs(g)==Math.abs(h))return a.preventDefault(),a.stopPropagation(),void 0;if(J=Math.abs(g)>Math.abs(h)?"X":"Y",c!=J)return l.removeEventListener("touchstart",O,!1),l.removeEventListener("touchmove",P,!1),l.removeEventListener("release",Q,!1),l.addEventListener("touchend",T,!1),l.addEventListener("touchcancel",T,!1),void 0}a.stopPropagation(),a.preventDefault(),"X"==c?(I=e-D,o[F].style[d+"transform"]="translate3d("+I+"px,0,0)"):(I=f-E,o[F].style[d+"transform"]="translate3d(0,"+I+"px,0)"),K=I>0?"X"==J?"right":"up":0>I?"X"==J?"left":"down":"none",K!=L&&(I>0?("X"==J?o[G].style.left="-100%":o[G].style.top="-100%",o[G].style.display="block",o[H].style.display="none",M=G):0>I&&("X"==J?o[H].style.left="100%":o[H].style.top="100%",o[H].style.display="block",o[G].style.display="none",M=H),L=K),o[M].style[d+"transform"]="X"==c?"translate3d("+I+"px,0,0)":"translate3d(0,"+I+"px,0)",Y.ondrag&&Y.ondrag(I,F,M)}},Q=function(){if(!Y.stop&&(Y.auto&&U(),!C)){C=!0;var b=Math.abs(I),c=30>b;Y.release&&Y.release(c,F,M),c&&0!=b?(f(o[F],A),f(o[M],A),o[M].style[d+"transform"]=o[F].style[d+"transform"]="translate3d(0,0,0)",setTimeout(function(){g(o[F],A),g(o[M],A),o[M].style.display="none",I=0,J="none",K="none",L="none",C=!1,N=!1},200)):0!=b?R():(C=!1,N=!1)}},R=function(){f(o[F],z),f(o[M],z),p=I>0?"":"-",o[M].style[d+"transform"]=o[F].style[d+"transform"]="X"==c?"translate3d("+p+o[F].offsetWidth+"px,0,0)":"translate3d(0,"+p+o[F].offsetHeight+"px,0)",setTimeout(function(){g(o[F],z),g(o[M],z),I=0,J="none",K="none",L="none",C=!1,N=!1,o[F].style.display="none","function"==typeof Y.onchange&&Y.onchange(F,M),q.move(F,M),F=M,G=B(F-1),H=B(F+1),o[F].style.cssText="position:absolute; width:100%; height:100%; overflow:hidden; left:0; top:0;"},300)},S=function(a){if(!C&&!N){if(a==F)return"function"==typeof Y.onchange&&Y.onchange(F,a),void 0;C=!0,M=a,R()}},T=function(){I=0,J="none",K="none",L="none",C=!1,N=!1,this.removeEventListener("touchend",T,!1),this.removeEventListener("touchcancel",T,!1),this.addEventListener("touchstart",O,!1),this.addEventListener("touchmove",P,!1),this.addEventListener("touchend",Q,!1),this.addEventListener("touchcancel",Q,!1),Y.auto&&U()},U=function(){V=setTimeout(function(){var a=B(F+1);o[a].style.cssText="position:absolute; width:100%; height:100%; overflow:hidden; left:100%; top:0;",setTimeout(function(){Y.auto&&S(a)},60),U()},Y.duration)},W=function(){var a=B(F-1);o[a].style.cssText="position:absolute; width:100%; height:100%; overflow:hidden; left:100%; top:0; "+d+"transform:translate3d(0,0,0)",V&&clearTimeout(V),setTimeout(function(){S(a),setTimeout(function(){Y.auto&&U()},300)},60)},X=function(){var a=B(F+1);o[a].style.cssText="position:absolute; width:100%; height:100%; overflow:hidden; left:-100%; top:0; "+d+"transform:translate3d(0,0,0)",V&&clearTimeout(V),setTimeout(function(){I=1,S(a),setTimeout(function(){Y.auto&&U()},300)},60)},l.addEventListener("touchstart",O,!1),l.addEventListener("touchmove",P,!1),l.addEventListener("touchend",Q,!1),l.addEventListener("touchcancel",Q,!1),Y={move:S,prev:W,next:X,autoPlay:"undefined"==typeof a.autoPlay?1:a.autoPlay,duration:a.duration||4e3,totalPage:n},U(),Y}},c.exports=k,window.$&&($.fn.imgPlayer=k)});
+import n from "./prefix.js";
+import Z from "./klass.js";
+import B from "./stylesheet.js";
+import ae from "./css.js";
+import A from "./isDom.js";
+var D = Z.addClass, Y = Z.removeClass;
+B.add(".halo_page_drag_keep{" + n + "transition:" + n + "transform .2s linear;}");
+B.add(".halo_page_drag_h_keep{" + n + "transition:" + n + "transform .2s linear;}");
+B.add(".halo_page_drag_restore{" + n + "transition:" + n + "transform .1s linear;}");
+var se = function(c) {
+  if (typeof c > "u")
+    throw "imgPlayer: takes no arguments, expected 1";
+  if (typeof c != "object")
+    throw "imgPlayer: takes bad arguments, expected object";
+  var i = c.selector, h = c.motion, j = c.showNumList;
+  if (i) {
+    if (typeof i == "string") {
+      var ee = i;
+      if (i = document.querySelector(i), !A(i))
+        throw "imgPlayer: '" + ee + "' is invalid!";
+    }
+  } else if (A(this))
+    i = this;
+  else if (A(this[0]))
+    i = this[0];
+  else
+    throw "imgPlayer: 'this' isn't a HTMLDivElement!";
+  typeof j > "u" && (j = !0), h = h || "X", h = h.toUpperCase();
+  var G = ae(i, "positon");
+  (G == "static" || !G) && (i.style.position = "relative");
+  var l = document.createElement("div");
+  l.style.cssText = "position:absolute; width:100%; height:100%; left:0; top:0;";
+  for (var w = i.childNodes, m = 0, e = []; w.length; )
+    w[0].nodeType == 1 && (w[0].style.cssText = "position:absolute; width:100%; height:100%; overflow:hidden; left:0; top:0; " + (m == 0 ? "display:block;" : " display:none;"), ++m, e.push(w[0])), l.appendChild(w[0]);
+  if (i.appendChild(l), !(m <= 1)) {
+    var I = { move: function() {
+    } };
+    if (j) {
+      var H = document.createElement("div"), J = "border:1px solid rgba(0,0,0,.3); background-color:rgba(255,255,255,.3);", te = "position:relative; display:inline-block; width:8px; height:8px; overflow:hidden; border-radius:5px;", K = "border:1px solid rgba(0,0,0,0); background-color:#e62548;", E = [];
+      H.style.cssText = "position:absolute; width:auto; height:10px; text-align:center; left:0; bottom:10px; left:50%; " + n + "transform:translate(-50%,0);";
+      for (var S = 0; S < m; ++S) {
+        var q = document.createElement("i");
+        q.style.cssText = te + (S == 0 ? K : J + " margin-left:8px;"), H.appendChild(q), E.push(q);
+      }
+      i.appendChild(H), I.move = function(t, f) {
+        E[t] && (E[t].style.cssText += J), E[f] && (E[f].style.cssText += K);
+      };
+    }
+    var P = h == "X" ? "halo_page_drag_h_keep" : "halo_page_drag_keep", C = "halo_page_drag_restore", y = function(t) {
+      return t >= 0 ? t % m : m + t % m;
+    }, u = !1, F = 0, U = 0, o = 0, _ = y(-1), b = y(1), r = 0, d = "none", v = "none", L = "none", a, g = !1, W = function(t) {
+      if (x && clearTimeout(x), !s.stop && (g = !0, !u)) {
+        var f = t.changedTouches || t.targetTouches;
+        F = f[0].pageX, U = f[0].pageY;
+      }
+    }, z = function(t) {
+      if (!s.stop && (g = !0, !u)) {
+        var f = t.changedTouches || t.targetTouches, X = f[0].pageX, Q = f[0].pageY;
+        if (d == "none") {
+          var R = X - F, V = Q - U;
+          if (Math.abs(R) == Math.abs(V)) {
+            t.preventDefault(), t.stopPropagation();
+            return;
+          } else Math.abs(R) > Math.abs(V) ? d = "X" : d = "Y";
+          if (h != d) {
+            l.removeEventListener("touchstart", W, !1), l.removeEventListener("touchmove", z, !1), l.removeEventListener("release", k, !1), l.addEventListener("touchend", N, !1), l.addEventListener("touchcancel", N, !1);
+            return;
+          }
+        }
+        t.stopPropagation(), t.preventDefault(), h == "X" ? (r = X - F, e[o].style[n + "transform"] = "translate3d(" + r + "px,0,0)") : (r = Q - U, e[o].style[n + "transform"] = "translate3d(0," + r + "px,0)"), r > 0 ? v = d == "X" ? "right" : "up" : r < 0 ? v = d == "X" ? "left" : "down" : v = "none", v != L && (r > 0 ? (d == "X" ? e[_].style.left = "-100%" : e[_].style.top = "-100%", e[_].style.display = "block", e[b].style.display = "none", a = _) : r < 0 && (d == "X" ? e[b].style.left = "100%" : e[b].style.top = "100%", e[b].style.display = "block", e[_].style.display = "none", a = b), L = v), h == "X" ? e[a].style[n + "transform"] = "translate3d(" + r + "px,0,0)" : e[a].style[n + "transform"] = "translate3d(0," + r + "px,0)", s.ondrag && s.ondrag(r, o, a);
+      }
+    }, k = function(t) {
+      if (!s.stop && (s.auto && T(), !u)) {
+        u = !0;
+        var f = Math.abs(r), X = f < 30;
+        s.release && s.release(X, o, a), X && f != 0 ? (D(e[o], C), D(e[a], C), e[a].style[n + "transform"] = e[o].style[n + "transform"] = "translate3d(0,0,0)", setTimeout(function() {
+          Y(e[o], C), Y(e[a], C), e[a].style.display = "none", r = 0, d = "none", v = "none", L = "none", u = !1, g = !1;
+        }, 200)) : f != 0 ? O() : (u = !1, g = !1);
+      }
+    }, O = function() {
+      D(e[o], P), D(e[a], P), p = r > 0 ? "" : "-", h == "X" ? e[a].style[n + "transform"] = e[o].style[n + "transform"] = "translate3d(" + p + e[o].offsetWidth + "px,0,0)" : e[a].style[n + "transform"] = e[o].style[n + "transform"] = "translate3d(0," + p + e[o].offsetHeight + "px,0)", setTimeout(function() {
+        Y(e[o], P), Y(e[a], P), r = 0, d = "none", v = "none", L = "none", u = !1, g = !1, e[o].style.display = "none", typeof s.onchange == "function" && s.onchange(o, a), I.move(o, a), o = a, _ = y(o - 1), b = y(o + 1), e[o].style.cssText = "position:absolute; width:100%; height:100%; overflow:hidden; left:0; top:0;";
+      }, 300);
+    }, M = function(t) {
+      if (!(u || g)) {
+        if (t == o) {
+          typeof s.onchange == "function" && s.onchange(o, t);
+          return;
+        }
+        u = !0, a = t, O();
+      }
+    }, N = function(t) {
+      r = 0, d = "none", v = "none", L = "none", u = !1, g = !1, this.removeEventListener("touchend", N, !1), this.removeEventListener("touchcancel", N, !1), this.addEventListener("touchstart", W, !1), this.addEventListener("touchmove", z, !1), this.addEventListener("touchend", k, !1), this.addEventListener("touchcancel", k, !1), s.auto && T();
+    }, T = function() {
+      x = setTimeout(function() {
+        var t = y(o + 1);
+        e[t].style.cssText = "position:absolute; width:100%; height:100%; overflow:hidden; left:100%; top:0;", setTimeout(function() {
+          s.auto && M(t);
+        }, 60), T();
+      }, s.duration);
+    }, x, oe = function() {
+      var t = y(o - 1);
+      e[t].style.cssText = "position:absolute; width:100%; height:100%; overflow:hidden; left:100%; top:0; " + n + "transform:translate3d(0,0,0)", x && clearTimeout(x), setTimeout(function() {
+        M(t), setTimeout(function() {
+          s.auto && T();
+        }, 300);
+      }, 60);
+    }, ne = function() {
+      var t = y(o + 1);
+      e[t].style.cssText = "position:absolute; width:100%; height:100%; overflow:hidden; left:-100%; top:0; " + n + "transform:translate3d(0,0,0)", x && clearTimeout(x), setTimeout(function() {
+        r = 1, M(t), setTimeout(function() {
+          s.auto && T();
+        }, 300);
+      }, 60);
+    };
+    l.addEventListener("touchstart", W, !1), l.addEventListener("touchmove", z, !1), l.addEventListener("touchend", k, !1), l.addEventListener("touchcancel", k, !1);
+    var s = { move: M, prev: oe, next: ne, autoPlay: typeof c.autoPlay > "u" ? 1 : c.autoPlay, duration: c.duration || 4e3, totalPage: m };
+    return T(), s;
+  }
+};
+window.$ && ($.fn.imgPlayer = se);
+export {
+  se as default
+};

@@ -6,7 +6,8 @@
     @ 用法：$.isDom(obj);
 */
 
-define("isDom",function(require,exports,module){
+
+
     'use zeptojs';
 	var chk=(typeof HTMLElement==='object') ?
         function(obj){
@@ -16,5 +17,4 @@ define("isDom",function(require,exports,module){
             return obj && typeof obj === 'object' && obj.nodeType === 1 && typeof obj.nodeName === 'string';
         };
     window.$&&($.isDom=chk);
-	return chk;
-});
+export default chk;

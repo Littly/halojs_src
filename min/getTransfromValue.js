@@ -1,1 +1,21 @@
-define("getTransfromValue",function(require){"use zeptojs";var d=function(){var g,h,i,j,k,l,b=arguments[0],c=arguments[1],d=arguments[2],e=a(e),f=require("css");if("string"!=typeof b&&"object"==typeof b&&(b=f(b,"transform")||f(b,e+"transform")||"none"),c=c.replace(/\-/g,"\\-"),g=[0],arguments.length>2)for(h=2;h<arguments.length;++h)g[h-2]=arguments[h];if("none"==b||""==b)return null;if(i=new RegExp(c+"\\(([^\\)]+)\\)","ig"),j=b.match(i),k=[],l=[],j&&j.length>0)for(j=j[0],k=j.replace(i,"$1").split(","),h=0;h<g.length;++h)l.push(k[g[h]]);return 1==l.length?l=l[0]:d&&(l=l[d]),l};return d});
+import o from "./prefix.js";
+import i from "./css.js";
+var p = function() {
+  var e = arguments[0], a = arguments[1], g = arguments[2];
+  typeof e != "string" && typeof e == "object" && (e = i(e, "transform") || i(e, o + "transform") || ""), a = a.replace(/\-/g, "\\-");
+  var f = [0];
+  if (arguments.length > 2)
+    for (var r = 2; r < arguments.length; ++r)
+      f[r - 2] = arguments[r];
+  if (e == "none" || e == "") return null;
+  var l = new RegExp(a + "\\(([^\\)]+)\\)", "ig"), n = e.match(l), s = [], t = [];
+  if (n && n.length > 0) {
+    n = n[0], s = n.replace(l, "$1").split(",");
+    for (var r = 0; r < f.length; ++r)
+      t.push(s[f[r]]);
+  }
+  return t.length == 1 ? t = t[0] : g && (t = t[g]), t;
+};
+export {
+  p as default
+};

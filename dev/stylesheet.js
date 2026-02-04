@@ -10,7 +10,8 @@
 	var styleid=stylesheet.add('.PAGE_DRAG_KEEP{ransition:transform .2s linear;}');
 	stylesheet.remove(styleid);//删除样式
 */
-define("stylesheet",function(require,exports,module){
+
+
 	var style=document.createElement("style"),head=document.getElementsByTagName("head")[0],records=[],total=0;
 	head.appendChild(style);
 	var add=function(cssText){
@@ -49,5 +50,4 @@ define("stylesheet",function(require,exports,module){
 	};
 	
 	window.$&&($.stylesheet=mix);
-	module.exports={add:add,remove:remove};
-});
+	export default {add:add,remove:remove};

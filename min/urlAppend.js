@@ -1,1 +1,15 @@
-define("urlAppend",function(require,b,c){var d=function(a,b){var c=a.k,d=a.v,e=/^[a-z0-9\_\-\%\.\!\|]+$/i;return c&&d&&e.test(c)&&e.test(d)?b?"&"+c+"="+d:"?"+c+"="+d:""};c.exports=function(a){var i,j,b=a.url||"",c="",e=b.indexOf("#"),f=a.kvs||[],g=Object.prototype.toString.call(a.kvs),h="";if("[object Array]"===g)for(i=0,j=f.length;j>i;++i)h+=d(f[i],0==i?b.indexOf("?")>-1:1);else"[object Object]"===g&&(h+=d(f,b.indexOf("?")>-1));return e>-1&&(c=b.substring(e,b.length),b=b.substring(0,e)),h=b+h+c},window.$&&($.urlAppend=d)});
+var f = function(n, e) {
+  var r = n.k, t = n.v, s = /^[a-z0-9\_\-\%\.\!\|]+$/i;
+  return !r || !t || !s.test(r) || !s.test(t) ? "" : e ? "&" + r + "=" + t : "?" + r + "=" + t;
+}, o = function(n) {
+  var e = n.url || "", r = "", t = e.indexOf("#"), s = n.kvs || [], a = Object.prototype.toString.call(n.kvs), i = "";
+  if (a === "[object Array]")
+    for (var u = 0, l = s.length; u < l; ++u)
+      i += f(s[u], u == 0 ? e.indexOf("?") > -1 : 1);
+  else a === "[object Object]" && (i += f(s, e.indexOf("?") > -1));
+  return t > -1 && (r = e.substring(t, e.length), e = e.substring(0, t)), i = e + i + r, i;
+};
+window.$ && ($.urlAppend = f);
+export {
+  o as default
+};
