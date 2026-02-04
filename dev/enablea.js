@@ -6,7 +6,8 @@
 	@ 使用a标签在 e.preventDefault下仍然可以使用
 	@ 目前使用新代码，而非原HALO.JS的代码（原来的代码被反馈点击比较慢）。
 */
-define("enablea",function(require,exports,module){
+
+
 	var _prevent=window.TouchEvent.prototype.preventDefault,touchType='',X=-1,Y=-1;
 	window.TouchEvent.prototype.preventDefault=function(){
 		if("touchstart"==this.type||"touchmove"==this.type||"touchend"==this.type||"touchcancel"==this.type)touchType=this.type;
@@ -78,7 +79,4 @@ define("enablea",function(require,exports,module){
 			parent=parent.parentNode;
 		}
 	};
-	module.exports={};
-});
-
-
+	export default {};

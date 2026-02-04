@@ -8,7 +8,8 @@
 	request();//以key-value的形式返回所有的参数
 	request("key");//返回指定key值的value
 */
-define("request",function(require,exports,module){
+
+
 	'use zeptojs';
 	var _request=function(){
 		//var lhref=window.location.href,startindex=lhref.indexOf("?")+1,endindex=lhref.indexOf('#')>-1?lhref.indexOf('#'):lhref.length,parameters=lhref.substring(startindex,endindex),keyvalue=parameters.split("&"),requestPara={};
@@ -28,6 +29,5 @@ define("request",function(require,exports,module){
 				return requestPara;
 		};
 	}();
-	module.exports=_request;
+	export default _request;
 	window.$&&($.request=_request);
-});

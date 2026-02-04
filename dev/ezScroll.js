@@ -20,8 +20,8 @@
     );
 */
 
-define("ezScroll",function(require,exports,module){
-    module.exports=function(){
+
+
+    export default function(){
         console.log("todo");
     };
-});

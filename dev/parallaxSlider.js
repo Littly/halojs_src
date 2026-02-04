@@ -36,8 +36,10 @@
     );
 */
 
-define("parallaxSlider",function(require,exports,module){
-	var prefix=require("prefix"),isDom=require("isDom"),stylesheet=require("stylesheet");
+import prefix from "./prefix.js";
+import isDom from "./isDom.js";
+import stylesheet from "./stylesheet.js";
+
     var _parallaxslider=function(arg){
         /*
             @参数改成object类型，调用更灵活，也能起到return object;一样的效果
@@ -349,4 +351,3 @@ define("parallaxSlider",function(require,exports,module){
     	}
     };
     window.$&&($.parallaxSlider=module.exports);
-});

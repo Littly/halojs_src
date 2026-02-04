@@ -7,13 +7,14 @@
     @ 可以同时插入多个参数 $.urlAppend([{k:"key",v:"value"},...]);
 */
 
-define("urlAppend",function(require,exports,module){
+
+
 	var _urlAppend=function(arg,hasPara){//添加单个参数
 		var k=arg.k,v=arg.v,reg=/^[a-z0-9\_\-\%\.\!\|]+$/i;
 		if(!k||!v||!reg.test(k)||!reg.test(v))return '';//没有键名和键值
 		return hasPara?"&"+k+"="+v:"?"+k+"="+v;
 	};
-	module.exports=function(arg){
+	var _main=function(arg){
 		//支持多个参数
 		var url=arg.url||'',hash='',hashIndex=url.indexOf("#"),kvs=arg.kvs||[],type=Object.prototype.toString.call(arg.kvs),res='';
 		if(type === '[object Array]'){
@@ -31,7 +32,7 @@ define("urlAppend",function(require,exports,module){
 			url=url.substring(0,hashIndex);
 		}
 		res=url+res+hash;
-	    return res;
+		return res;
 	};
+	export default _main;
 	window.$&&($.urlAppend=_urlAppend);
-});

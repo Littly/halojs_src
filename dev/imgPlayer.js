@@ -16,8 +16,13 @@
         }
     );
 */
-define("imgPlayer",function(require,exports,module){
-    var webkit=require("prefix"),klass=require("klass"),addClass=klass.addClass,removeClass=klass.removeClass,stylesheet=require("stylesheet"),css=require("css"),isDom=require("isDom");
+import webkit from "./prefix.js";
+import klass from "./klass.js";
+import stylesheet from "./stylesheet.js";
+import css from "./css.js";
+import isDom from "./isDom.js";
+
+var addClass=klass.addClass,removeClass=klass.removeClass;
     //添加滚动效果
     stylesheet.add('.halo_page_drag_keep{'+webkit+'transition:'+webkit+'transform .2s linear;}');//竖屏
     stylesheet.add('.halo_page_drag_h_keep{'+webkit+'transition:'+webkit+'transform .2s linear;}');//横屏
@@ -275,6 +280,5 @@ define("imgPlayer",function(require,exports,module){
         autoplay();//自动轮播
         return o;
     }
-    module.exports=_imgplayer;
+    export default _imgplayer;
     window.$&&($.fn.imgPlayer=_imgplayer);
-});

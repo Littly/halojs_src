@@ -6,9 +6,9 @@
     @ 一个简单的调用如下:$.numberScroll(); -- 会自动去寻找带 `halo-number-scroll`的节点
     @ 需要优化成适合zepto.js调用的形式
 */
-define("numberScroll",function(require,exports,module){
+import webkit from "./prefix.js";
+
 	var _scoller=function(_config){
-		var webkit=require("prefix"),
 	    config={
 	        round:3,//默认三圈
 	        duration: 1,//默认1s
@@ -185,6 +185,5 @@ define("numberScroll",function(require,exports,module){
 	    set(_config);//默认设置一下配置
 	    return {scroll:scroll,set:set,show:show}
 	};
-	module.exports=_scoller;
+	export default _scoller;
 	window.$&&($.numberScroll=_scoller);
-});

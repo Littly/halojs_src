@@ -1,1 +1,38 @@
-define("textMarquee",function(require){var d=require("prefix"),e=require("stylesheet"),f=require("isDom"),g={},h=function(a){if(!a)return"";var b=("halo_marquee"+a).replace(/\./g,"_");return g[b]||(g[b]=1,setTimeout(function(){e.add("@"+d+"keyframes "+b+"{0%{"+d+"transform:translate3d(0,0,0);}100%{"+d+"transform:translate3d(-100%,0,0);}}"),e.add("."+b+"_move{"+d+"animation: "+b+" "+a+"s linear infinite;}")},500)),b+"_move"},i=function(a){var b,c,d;if(a=a||{},speed=a.speed||50,a.define=a.define||"halo_text_marquee",a.container)if("string"==typeof a.container)for(d=document.querySelectorAll(a.container),b=0,c=d.length;c>b;++b)j(d[b],speed);else f(a.container)&&j(a.container,speed);else if(f(this))j(this,speed);else if(this.length>0)for(b=0,c=this.length;c>b;++b)j(this[b],speed);else for(d=document.querySelectorAll("["+a.define+"]"),b=0,c=d.length;c>b;++b)j(d[b],speed)},j=function(a,b){var e,f,g,i,c=0,d=document.createElement("span");a.style.overflow="hidden",d.style.cssText="display:inline-block; white-space:nowrap; position:relative; left:100%;",d.innerHTML=a.innerHTML,a.innerHTML="",a.appendChild(d),e=d.offsetWidth,f=a.offsetWidth,g=e-f,0>=f||(c=(g+f)/b,i='<span style="display:inline-block; width:'+f+'px;"></span>',d.innerHTML=d.innerHTML+i,d.className=h(c))};return window.$&&($.textMarquee=i),i});
+import r from "./prefix.js";
+import s from "./stylesheet.js";
+import l from "./isDom.js";
+marquee_classes = {}, make_marquee_class = function(e) {
+  if (!e) return "";
+  var a = ("halo_marquee" + e).replace(/\./g, "_");
+  return marquee_classes[a] || (marquee_classes[a] = 1, setTimeout(function() {
+    s.add("@" + r + "keyframes " + a + "{0%{" + r + "transform:translate3d(0,0,0);}100%{" + r + "transform:translate3d(-100%,0,0);}}"), s.add("." + a + "_move{" + r + "animation: " + a + " " + e + "s linear infinite;}");
+  }, 500)), a + "_move";
+}, make_marquee = function(e) {
+  if (e = e || {}, speed = e.speed || 50, e.define = e.define || "halo_text_marquee", e.container)
+    if (typeof e.container == "string")
+      for (var t = document.querySelectorAll(e.container), a = 0, n = t.length; a < n; ++a)
+        make(t[a], speed);
+    else l(e.container) && make(e.container, speed);
+  else if (l(this))
+    make(this, speed);
+  else if (this.length > 0)
+    for (var a = 0, n = this.length; a < n; ++a)
+      make(this[a], speed);
+  else
+    for (var t = document.querySelectorAll("[" + e.define + "]"), a = 0, n = t.length; a < n; ++a)
+      make(t[a], speed);
+}, make = function(e, a) {
+  var n = 0, t = document.createElement("span");
+  e.style.overflow = "hidden", t.style.cssText = "display:inline-block; white-space:nowrap; position:relative; left:100%;", t.innerHTML = e.innerHTML, e.innerHTML = "", e.appendChild(t);
+  var m = t.offsetWidth, i = e.offsetWidth, o = m - i;
+  if (!(i <= 0)) {
+    n = (o + i) / a;
+    var f = '<span style="display:inline-block; width:' + i + 'px;"></span>';
+    t.innerHTML = t.innerHTML + f, t.className = make_marquee_class(n);
+  }
+};
+window.$ && ($.textMarquee = make_marquee);
+const p = make_marquee;
+export {
+  p as default
+};

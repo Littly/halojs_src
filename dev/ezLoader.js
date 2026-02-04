@@ -12,8 +12,8 @@
     );
     @ 后续方向，支持fn扩展与支持指定容器的ezLoader
 */
-define("ezLoader",function(require,exports,module){
-	var prefix=require("prefix");
+import prefix from "./prefix.js";
+
 	var _ezLoader=function(fadein,preload_distance,zoom){
         zoom=zoom||1;
         fadein=typeof(fadein)=='undefined'?1:fadein;
@@ -66,5 +66,4 @@ define("ezLoader",function(require,exports,module){
         return o;
     }
     window.$&&($.ezLoader=_ezLoader);
-    return _ezLoader;
-});
+export default _ezLoader;

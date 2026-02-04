@@ -38,8 +38,9 @@
     );
 */
 
-define("cardSlider",function(require,exports,module){
-	var webkit=require("prefix"),isDom=require("isDom");
+import webkit from "./prefix.js";
+import isDom from "./isDom.js";
+
     var _cardSlider=function(arg){
         /*
             @参数改成object类型，调用更灵活，也能起到return object;一样的效果
@@ -374,4 +375,3 @@ define("cardSlider",function(require,exports,module){
     	}
     };
     window.$&&($.cardSlider=$.fn.cardSlider=module.exports);
-});

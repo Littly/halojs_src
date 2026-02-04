@@ -17,7 +17,8 @@
         }
     );
 */
-define("PCPrompt",function(require,exports,module){
+import styleSheet from "./stylesheet.js";
+
     var _arg={
         //默认的参数
         title: "温馨提示",
@@ -28,9 +29,8 @@ define("PCPrompt",function(require,exports,module){
         background: 'rgba(0,0,0,.8)',//蒙层背景
         color: '#fff',//整体颜色
         minWidth: 0//PC的最少宽度 -- 如果设置了这个值，代码会自动检查如果大于这个值，蒙层会自动显示
-    },
-    styleSheet=require("stylesheet");
-    module.exports=function(arg){
+    };
+    var _pcPrompt=function(arg){
         var arg=arg||{};
         for(var i in _arg){
             arg[i]||(arg[i]=_arg[i]);
@@ -64,5 +64,5 @@ define("PCPrompt",function(require,exports,module){
             document.body.appendChild(mask);
         }
     }
-    window.$&&($.PCPrompt=module.exports);
-});
+    window.$&&($.PCPrompt=_pcPrompt);
+    export default _pcPrompt;

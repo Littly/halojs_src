@@ -1,1 +1,23 @@
-define("klass",{addClass:function(a,b){var c=a.className,d=new RegExp("(^"+b+"\\s+)|(\\s+"+b+"\\s+)|(\\s+"+b+"$)|(^"+b+"$)","g");if(c){if(d.test(c))return;a.className=c+" "+b}else a.className=b},removeClass:function(a,b){var c=a.className,d=new RegExp("(^"+b+"\\s+)|(\\s+"+b+"\\s+)|(\\s+"+b+"$)|(^"+b+"$)","g");c=c.replace(d,function(a,b,c){return c?" ":""}),a.className=c},hasClass:function(a,b){var c=a.className,d=new RegExp("(^"+b+"\\s+)|(\\s+"+b+"\\s+)|(\\s+"+b+"$)|(^"+b+"$)","g");return d.test(c)?!0:!1}});
+const l = {
+  addClass: function(a, e) {
+    var s = a.className, n = new RegExp("(^" + e + "\\s+)|(\\s+" + e + "\\s+)|(\\s+" + e + "$)|(^" + e + "$)", "g");
+    if (!s) a.className = e;
+    else {
+      if (n.test(s)) return;
+      a.className = s + " " + e;
+    }
+  },
+  removeClass: function(a, e) {
+    var s = a.className, n = new RegExp("(^" + e + "\\s+)|(\\s+" + e + "\\s+)|(\\s+" + e + "$)|(^" + e + "$)", "g");
+    s = s.replace(n, function(t, u, r, f, g) {
+      return r ? " " : "";
+    }), a.className = s;
+  },
+  hasClass: function(a, e) {
+    var s = a.className, n = new RegExp("(^" + e + "\\s+)|(\\s+" + e + "\\s+)|(\\s+" + e + "$)|(^" + e + "$)", "g");
+    return !!n.test(s);
+  }
+};
+export {
+  l as default
+};

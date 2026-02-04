@@ -8,7 +8,8 @@
     @ 2. $.randomSort([...],n);//返回指定长度的数组
 */
 
-define("randomSort",function(require,exports,module){
+
+
 	var _randomSort=function(arr){
 		//将队列随机打乱
 		var arrLen=arr.length;
@@ -26,5 +27,4 @@ define("randomSort",function(require,exports,module){
 		return new_arr;//生成新数组
 	}
 	window.$&&($.randomSort=_randomSort);
-	return _randomSort;
-});
+export default _randomSort;

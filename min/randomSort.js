@@ -1,1 +1,17 @@
-define("randomSort",function(){var d=function(require){var c,d,e,f,g,h,b=a.length;if(0>=b)return a;for(b=parseInt(b)||0,c=[],d=[],e=a.length,f=e,0>=b&&(b=e),g=0;e>g;++g)c[g]=g;for(;f>0&&b;)h=parseInt(Math.random()*f),d[e-f]=a[c.splice(h,1)],--f,--b;return d};return window.$&&($.randomSort=d),d});
+var f = function(n) {
+  var r = n.length;
+  if (r <= 0) return n;
+  r = parseInt(r) || 0;
+  var o = [], d = [], e = n.length, a = e;
+  r <= 0 && (r = e);
+  for (var t = 0; t < e; ++t) o[t] = t;
+  for (; a > 0 && r; ) {
+    var l = parseInt(Math.random() * a);
+    d[e - a] = n[o.splice(l, 1)], --a, --r;
+  }
+  return d;
+};
+window.$ && ($.randomSort = f);
+export {
+  f as default
+};

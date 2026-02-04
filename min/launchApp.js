@@ -1,1 +1,72 @@
-define("launcthApp",function(){var d=function(){var k,a=-1,b=navigator.userAgent.indexOf("Android")>-1,c=function(a){return a.downloadUrl?(location.href=a.downloadUrl,void 0):(location.href=b?a.downloadAndroid:a.downloadIOS,void 0)},d=function(a){return window.WeixinJSBridge?(WeixinJSBridge.invoke("getInstallState",{packageName:a.packageName,packageUrl:a.scheme},function(d){var e=d.err_msg;if(e.indexOf("get_install_state:no")>-1)c(a);else{if(b)return g(a,1),void 0;(new Date).getTime(),location.href=a.scheme}}),void 0):(f(a),void 0)},e=function(a){var d=b?a.packageName:a.scheme.replace("://","");mqq.app.isAppInstalled(d,function(e){if(e){if(b)return location.href=a.downloadAndroid,void 0;mqq.app.launchApp({name:d})}else c(a)})},f=function(a){b?g(a):h(a)},g=function(a,b){var d=(new Date).getTime();k.src=a.scheme,b=!!b,b||setTimeout(function(){(new Date).getTime()-d>1e3||c(a)},600)},h=function(a){c(a)},i=function(b){-1==a?setTimeout(function(){i(b)},500):1==a?e(b):f(b)},j=function(b){navigator.userAgent.indexOf("MicroMessenger")>-1?d(b):window.mqq&&mqq.device?(mqq.device.isMobileQQ(function(b){a=b?1:0}),i(b)):f(b)};return b?(k=document.createElement("iframe"),k.style.display="none",document.body.appendChild(k)):k={src:""},j}();return window.$&&($.launchApp=d),d});
+var m = (function() {
+  var p = -1, i = navigator.userAgent.indexOf("Android") > -1, t = function(e) {
+    if (e.downloadUrl) {
+      location.href = e.downloadUrl;
+      return;
+    }
+    location.href = i ? e.downloadAndroid : e.downloadIOS;
+  }, f = function(e) {
+    if (!window.WeixinJSBridge) {
+      d(e);
+      return;
+    }
+    WeixinJSBridge.invoke("getInstallState", {
+      //其实不准，只能获用户有没有安装过，如果用户删除了。。。这里会没反应
+      packageName: e.packageName,
+      packageUrl: e.scheme
+    }, function(n) {
+      var o = n.err_msg;
+      if (o.indexOf("get_install_state:no") > -1)
+        t(e);
+      else {
+        if (i) {
+          c(e, 1);
+          return;
+        }
+        (/* @__PURE__ */ new Date()).getTime(), location.href = e.scheme;
+      }
+    });
+  }, s = function(e) {
+    var n = i ? e.packageName : e.scheme.replace("://", "");
+    mqq.app.isAppInstalled(n, function(o) {
+      if (o) {
+        if (i) {
+          location.href = e.downloadAndroid;
+          return;
+        }
+        mqq.app.launchApp({
+          name: n
+          //启用程序
+        });
+      } else
+        t(e);
+    });
+  }, d = function(e) {
+    i ? c(e) : r(e);
+  }, c = function(e, n) {
+    var o = (/* @__PURE__ */ new Date()).getTime();
+    a.src = e.scheme, n = !!n, !n && setTimeout(function() {
+      (/* @__PURE__ */ new Date()).getTime() - o > 1e3 || t(e);
+    }, 600);
+  }, r = function(e) {
+    t(e);
+  }, l = function(e) {
+    p == -1 ? setTimeout(function() {
+      l(e);
+    }, 500) : p == 1 ? s(e) : d(e);
+  }, u = function(e) {
+    navigator.userAgent.indexOf("MicroMessenger") > -1 ? f(e) : window.mqq && mqq.device ? (mqq.device.isMobileQQ(function(n) {
+      p = n ? 1 : 0;
+    }), l(e)) : d(e);
+  };
+  if (i) {
+    var a = document.createElement("iframe");
+    a.style.display = "none", document.body.appendChild(a);
+  } else
+    var a = { src: "" };
+  return u;
+})();
+window.$ && ($.launchApp = m);
+export {
+  m as default
+};

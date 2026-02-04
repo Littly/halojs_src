@@ -37,7 +37,8 @@
     $.cookie("key","value",{expire:xx,domain:xx,path:xx,unit: xx}); -- 添加或修改
     $.cookie("key",null); -- 删除cookie
 */
-define("cookie",function(require,exports,module){
+
+
     var setCookie=function(name,value,expires,domain,path,unit){
         if(!name){
             return ;//空值或空方法
@@ -121,5 +122,4 @@ define("cookie",function(require,exports,module){
         }
     }
     window.$&&($.cookie=_cookie);
-    return _cookie;
-});
+export default _cookie;

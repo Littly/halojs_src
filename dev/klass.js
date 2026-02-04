@@ -7,24 +7,21 @@
 	var klass=require("klass");
 	klass.hasClass(dom,"klass");
 */
-define(
-	"klass",
-	{
-		addClass : function(elem,_class){
-			var className=elem.className,classReg=new RegExp('(^'+_class+'\\s+)|(\\s+'+_class+'\\s+)|(\\s+'+_class+'$)|(^'+_class+'$)','g');
-			if(!className)elem.className=_class;
-			else if(classReg.test(className))return;
-			else elem.className=className+' '+_class;
-		},
-		removeClass : function(elem,_class){
-			var className=elem.className,classReg=new RegExp('(^'+_class+'\\s+)|(\\s+'+_class+'\\s+)|(\\s+'+_class+'$)|(^'+_class+'$)','g');
-			className=className.replace(classReg,function(k,$1,$2,$3,$4){if($2)return ' ';else return '';});
-			elem.className=className;
-		},
-		hasClass:function(elem,_class){
-			var className=elem.className,classReg=new RegExp('(^'+_class+'\\s+)|(\\s+'+_class+'\\s+)|(\\s+'+_class+'$)|(^'+_class+'$)','g');
-			if(classReg.test(className))return true;
-			else return false;
-		}
-	}
-);
+export default {
+    addClass : function(elem,_class){
+        var className=elem.className,classReg=new RegExp('(^'+_class+'\\s+)|(\\s+'+_class+'\\s+)|(\\s+'+_class+'$)|(^'+_class+'$)','g');
+        if(!className)elem.className=_class;
+        else if(classReg.test(className))return;
+        else elem.className=className+' '+_class;
+    },
+    removeClass : function(elem,_class){
+        var className=elem.className,classReg=new RegExp('(^'+_class+'\\s+)|(\\s+'+_class+'\\s+)|(\\s+'+_class+'$)|(^'+_class+'$)','g');
+        className=className.replace(classReg,function(k,$1,$2,$3,$4){if($2)return ' ';else return '';});
+        elem.className=className;
+    },
+    hasClass:function(elem,_class){
+        var className=elem.className,classReg=new RegExp('(^'+_class+'\\s+)|(\\s+'+_class+'\\s+)|(\\s+'+_class+'$)|(^'+_class+'$)','g');
+        if(classReg.test(className))return true;
+        else return false;
+    }
+};

@@ -95,7 +95,11 @@
         }
     );
 */
-define("dialog",function(require,exports,module){
+import enablea from "./enablea.js";
+import styleSheet from "./stylesheet.js";
+import compare from "./compare.js";
+import prefix from "./prefix.js";
+
     var _arg={//默认配置
         type: 'messagebox',
         text: '',
@@ -122,10 +126,6 @@ define("dialog",function(require,exports,module){
         }
     },
     __arg={},//__arg -- 表示当前的配置
-    enablea=require("enablea"),
-    styleSheet=require("stylesheet"),
-    compare=require("compare"),
-    prefix=require("prefix"),
     styleSheetIndex=-1,
     changeStyle=function(){
         styleSheetIndex>=0&&styleSheet.remove(styleSheetIndex);
@@ -268,5 +268,4 @@ define("dialog",function(require,exports,module){
         document.body.appendChild(mask);
     };
     $.dialog=_dialog;
-    return _dialog;
-});
+export default _dialog;

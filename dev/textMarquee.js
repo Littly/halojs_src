@@ -14,10 +14,10 @@
         }
     );
 */
-define("textMarquee",function(require,exports,module){
-    var webkit=require("prefix"),
-        styleSheet=require("stylesheet"),
-        isDom=require("isDom"),
+import webkit from "./prefix.js";
+import styleSheet from "./stylesheet.js";
+import isDom from "./isDom.js";
+
         marquee_classes={},
         make_marquee_class=function(duration){
             if(!duration)return '';
@@ -75,6 +75,4 @@ define("textMarquee",function(require,exports,module){
             marquee.className=make_marquee_class(duration);
         };
     window.$&&($.textMarquee=make_marquee);
-    return make_marquee;
-});
-
+export default make_marquee;
